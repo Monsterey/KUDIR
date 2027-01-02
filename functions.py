@@ -20,7 +20,15 @@ def db_disconnect(connection):
 
 
 def req_data_sold_out(cursor):
-    pass
+    rdoi=req_doc_out_ID(cursor)
+    rgo=req_goods_out(cursor,rdoi)
+    rdiici=req_doc_in_ID_cost_in(cursor,rgo)
+    rpiadi=req_prov_ID_and_date_in(cursor,rdiici)
+    rci=req_client_ID(cursor,rpiadi)
+    rp=req_payment(cursor,rdiici)
+    rpn=req_payment_name(cursor,rp)
+    rcn=req_client_name(cursor,rci)
+
 
 
 def req_doc_out_ID(cursor):
