@@ -31,7 +31,7 @@ def req_data_sold_out(cursor):
 
     sold_out_data=(rgo[0][0],rdoi[1],rcn[0][0],rpiadi[1].strftime("%d.%m.%y"),rp[0][1].strftime("%d.%m.%y"),
                    rp[0][0],int(rgo[3]),(rgo[1]-rgo[2])*rgo[3],rdiici[0][1])
-
+    return sold_out_data
 
 
 def req_doc_out_ID(cursor):
