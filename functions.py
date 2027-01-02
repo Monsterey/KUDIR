@@ -53,3 +53,73 @@ def req_doc_in_ID_cost_in(cursor,goods_out):
                 """)
     doc_in_id_cost_in = cursor.fetchall()
     return doc_in_id_cost_in
+
+
+def req_prov_ID_and_date_in(cursor,doc_in_id_cost_in):
+    #получаем PROVIDER_ID,DATE_REGISTRATION(дата прихода)
+    cursor.execute(f"""
+                            SELECT PROVIDER_ID,DATE_REGISTRATION
+                            FROM DOCUMENT_IN
+                            WHERE DOCUMENT_IN_ID ={doc_in_id_cost_in[0][0]}    
+                            """)
+    prov_id = cursor.fetchall()
+    if prov_id[0][0]==None:
+        prov_id_list=list(prov_id[0])
+        prov_id_list[0]=2
+        prov_id[0]=tuple(prov_id_list)
+
+    return prov_id
+
+
+def req_client_ID(cursor,prov_id):
+    #получаем id поставщика
+    cursor.execute(f"""
+                SELECT CLIENT_ID
+                FROM PROVIDER
+                WHERE PROVIDER_ID ={prov_id[0][0]}   
+                """)
+    client_id = cursor.fetchall()
+    return client_id
+
+
+def req_payment(cursor,doc_out_id):
+    #получаем тип платежа (карта- 7 /наличные- 1)
+    cursor.execute(f"""
+                            SELECT DOCUMENT_REGISTRY_ID
+                            FROM DOCUMENT_REGISTRY
+                            WHERE DOCUMENT_REGISTRY_ID ={doc_out_id[2]}
+                            """)
+    pay_doc_out_id = cursor.fetchall()
+    cursor.execute(f"""
+                            SELECT PAYMENT_TYPE_ID,PAYMENT_DATE
+                            FROM PAYMENT
+                            WHERE DOCUMENT_REGISTRY_ID={pay_doc_out_id[0][0]}
+                            """)
+    payment = cursor.fetchall()
+    return payment
+
+def req_payment_name(cursor,payment):
+    """"Получение названия типа платежа"""
+    cursor.execute(f"""
+                SELECT NAME
+                FROM PAYMENT_TYPE
+                WHERE PAYMENT_TYPE_ID={payment[0][0]}
+                """)
+    payment_name = cursor.fetchall()
+    return payment_name
+
+def req_client_name(cursor,client_id):
+    """Получение имени клиента"""
+    cursor.execute(f"""
+                SELECT FULLNAME
+                FROM CLIENT
+                WHERE CLIENT_ID={client_id[0][0]}     
+                """)
+    client_name = cursor.fetchall()
+    return
+
+#вывод в консоль
+def output_to_console(doc_out_id,client_name,date_in,payment,goods_out,doc_in_id_cost_in):
+    print(f'{goods_out[0][0]} |   {doc_out_id[1]}|            {client_name[0][0]}   |  {date_in.strftime("%d.%m.%y")}'
+          f'|   {payment[0][1].strftime("%d.%m.%y")}|       {payment[0][0]}        |     {int(goods_out[3])}    '
+          f'|{(goods_out[1]-goods_out[2])*goods_out[3]}  |   {doc_in_id_cost_in[0][1]}')
