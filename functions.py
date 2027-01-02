@@ -30,7 +30,7 @@ def req_data_sold_out(cursor):
     rcn=req_client_name(cursor,rci)
 
     sold_out_data=(rgo[0][0],rdoi[1],rcn[0][0],rpiadi[1].strftime("%d.%m.%y"),rp[0][1].strftime("%d.%m.%y"),
-                   rp[0][0],int(rgo[3]),(rgo[1]-rgo[2])*rgo[3],rdiici[0][1])
+                   rpn[0][0],int(rgo[3]),(rgo[1]-rgo[2])*rgo[3],rdiici[0][1])
     return sold_out_data
 
 
@@ -130,9 +130,9 @@ def req_client_name(cursor,client_id):
     return
 
 #вывод в консоль
-def output_to_console(doc_out_id,client_name,date_in,payment,goods_out,doc_in_id_cost_in):
+def output_to_console(doc_out_id,client_name,date_in,payment,,payment_name,goods_out,doc_in_id_cost_in):
     print(f'{goods_out[0][0]} |   {doc_out_id[1]}|            {client_name[0][0]}   |  {date_in.strftime("%d.%m.%y")}'
-          f'|   {payment[0][1].strftime("%d.%m.%y")}|       {payment[0][0]}        |     {int(goods_out[3])}    '
+          f'|   {payment[0][1].strftime("%d.%m.%y")}|       {payment_name[0][0]}        |     {int(goods_out[3])}    '
           f'|{(goods_out[1]-goods_out[2])*goods_out[3]}  |   {doc_in_id_cost_in[0][1]}')
 
 
